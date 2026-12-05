@@ -31,6 +31,7 @@
                     <a href="mailto:cloitman@gmail.com"><i class="fa fa-envelope"></i> Email</a>
                 </div>
                 <a href="../content/cloitmanResume2026.pdf" download class="sidebar-resume-btn">Download Resume</a>
+                <a href="../content/loitman_cv.pdf" download class="sidebar-resume-btn">Download CV</a>
                 <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">
                     <i class="fa fa-moon-o"></i>
                     <i class="fa fa-sun-o"></i>
@@ -56,7 +57,7 @@
 
                 <div class="project-detail-body">
                     <h2>Overview</h2>
-                    <p>Capacity expansion models of California increasingly run on detailed nodal networks, but the load they are given is rarely resolved below the balancing-authority or regional level. I built an open-source pipeline that takes statewide and regional load projections (the CEC's Integrated Energy Policy Report through 2050, the CPUC's RESOLVE model, and ReEDS), together with EIA-930 historical demand, and places them at real utility substations and on the buses of the California Test System (CATS; Taylor et al., <em>IEEE Transactions on Energy Markets, Policy and Regulation</em>, 2024). I am the sole developer, and the code and documentation are public: <a href="https://github.com/Energy-MAC/california-hourly-disaggregation" target="_blank">github.com/Energy-MAC/california-hourly-disaggregation</a>.</p>
+                    <p>Capacity expansion models of California increasingly run on detailed nodal networks, but the load they are given is rarely resolved below the balancing-authority or regional level. I built an open-source pipeline that takes statewide and regional load projections (the CEC's Integrated Energy Policy Report through 2050, the CPUC's RESOLVE model, and ReEDS), together with EIA-930 historical demand, and places them at real utility substations and on the 8,870 buses of the California Test System (CATS; Taylor et al., <em>IEEE Transactions on Energy Markets, Policy and Regulation</em>, 2024). I am the sole developer, and the code and documentation are public: <a href="https://github.com/Energy-MAC/california-hourly-disaggregation" target="_blank">github.com/Energy-MAC/california-hourly-disaggregation</a>.</p>
 
                     <h2>Motivation</h2>
                     <p>Planning a power grid is a long-horizon problem: transmission lines take years to permit and build, and decisions made today lock in infrastructure for decades. California is a particularly high-stakes case &mdash; load patterns are being reshaped by electric vehicles, growing air conditioning use, and rooftop solar, which suppresses net demand during the day and steepens evening ramps.</p>
@@ -73,10 +74,21 @@
                         <li><strong>Coordinate-free allocation:</strong> for node systems that come without coordinates, allocating in proportion to the levels supplied for each node.</li>
                         <li><strong>Mapping to buses:</strong> nearest-bus assignment, identity matching through CEC records (80.6% of substations matched to the bus built from their own record), and catchments solved as a transportation linear program.</li>
                     </ul>
+
+                    <figure class="project-figure">
+                        <img src="../images/ca-demand/stochastic_draws_east_grand_2024.png" alt="Fifty stochastic draws of daily load at one PG&amp;E substation in 2024, inside the utility's monthly load range">
+                        <figcaption>The stochastic model at one PG&amp;E substation (East Grand), driven by 2024 EIA-930 demand: 50 draws of daily load (blue) stay inside the utility's published monthly load range (gray, 10th&ndash;90th percentile), and their mean (red) follows the model's conditional mean (dashed).</figcaption>
+                    </figure>
+
+                    <figure class="project-figure">
+                        <img src="../images/ca-demand/cats_voronoi_assignment.png" alt="Voronoi cells of 1,861 candidate CATS buses with PG&amp;E, SCE, and SDG&amp;E substations">
+                        <figcaption>Nearest-bus assignment: each of 1,861 candidate CATS buses owns a cell, and a substation's load goes to the bus whose cell it falls in. Dots are substations, colored by utility.</figcaption>
+                    </figure>
+
                     <p>A scikit-learn side study tried to predict substation load from structural features. It recovered a substation's load shape but not its magnitude, which is why predicted profiles were never used in the pipeline.</p>
 
                     <h2>Use and Status</h2>
-                    <p>Colleagues are using packaged outputs from the pipeline &mdash; hourly loads at CATS buses for RESOLVE's 2035 forecast, and a grid of 160 model-year and weather-year scenarios &mdash; in capacity expansion studies, one on environmental justice and one comparing transmission and storage investment. I am also lead author of a working paper on one part of this work: how the method used to place statewide load on CATS's buses changes dispatch, prices, and whether the network can deliver the load. Results will be added here as the paper advances.</p>
+                    <p>Colleagues are using packaged outputs from the pipeline &mdash; hourly loads at CATS buses for RESOLVE's 2035 forecast, and a grid of 160 model-year and weather-year scenarios &mdash; in capacity expansion studies, one on environmental justice and one comparing transmission and storage investment. I am also first author of a working paper on one part of this work: how the method used to place statewide load on CATS's buses changes dispatch, prices, and whether the network can deliver the load. Results will be added here as the paper advances.</p>
                 </div>
 
                 <div class="project-detail-skills">
