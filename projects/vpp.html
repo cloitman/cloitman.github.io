@@ -109,7 +109,41 @@
 
                 <div class="project-detail-body">
                     <h2>Overview</h2>
-                    <p>Three related projects exploring how distributed battery storage can be deployed, optimized, and monetized across residential and transmission-scale systems. Two course research projects develop convex optimization frameworks for battery placement and arbitrage on a 13-bus test feeder, using real CAISO market data. A third project, an independent study, applies this research foundation — along with financial modeling and policy analysis of SunStrong's fleet data and publicly available data — to produce deployment recommendations for SunStrong Management, an asset manager with more than 10,000 residential solar systems leased across the United States.</p>
+                    <p>Three related projects exploring how distributed battery storage can be deployed, optimized, and monetized across residential and transmission-scale systems. Two course research projects develop convex optimization frameworks for battery placement and arbitrage on a 13-bus test feeder, using real CAISO market data. A comparison across the two, presented first, asks how much system value is lost when profit-seeking operators rather than a social planner decide where batteries go. A third project, an independent study, applies this research foundation — along with financial modeling and policy analysis of SunStrong's fleet data and publicly available data — to produce deployment recommendations for SunStrong Management, an asset manager with more than 10,000 residential solar systems leased across the United States.</p>
+
+                    <hr class="project-section-divider">
+
+                    <!-- ========== COMPARISON: PLANNER VS. ARBITRAGEURS ========== -->
+                    <h2>Who Should Site the Batteries? Planner vs. Arbitrageurs</h2>
+                    <p class="project-detail-meta" style="margin-bottom:0.75rem;">Builds on CEE295 &amp; ENERES 254 &bull; UC Berkeley &bull; May 2026</p>
+                    <a href="https://github.com/cloitman/vpp-controller-arb" target="_blank" class="project-github-link"><i class="fa fa-github"></i> &nbsp;cloitman/vpp-controller-arb</a>
+
+                    <p>The two course projects below look at battery storage from opposite sides: a social planner who minimizes system cost, and profit-seeking operators who arbitrage market prices. To measure what that difference is worth, I held the ENERES 254 feeder fixed (13 buses, with generators at nodes 0, 3, and 9) along with its CAISO spring-day prices, demand, battery parameters, and 2&ndash;26 MWh capacity budgets, and compared three cases:</p>
+                    <ul>
+                        <li><strong>No batteries:</strong> the least-cost optimal power flow.</li>
+                        <li><strong>Social planner:</strong> batteries sited and dispatched to minimize total generation cost.</li>
+                        <li><strong>Naive arbitrageurs:</strong> operators who take the no-battery locational marginal prices (LMPs) as given, site and dispatch batteries to maximize profit at those prices, and ignore how their own charging moves prices. Generators are then re-dispatched at least cost around that battery schedule.</li>
+                    </ul>
+                    <p>Because demand is fixed, the welfare gain from storage is the generation cost it saves relative to having no batteries.</p>
+
+                    <figure class="project-figure">
+                        <img src="../images/vpp/Comparison/welfare_vs_capacity.png" alt="Generation cost saved by the social planner and by naive arbitrageurs at each capacity budget">
+                        <figcaption>Daily generation cost saved relative to no batteries. Naive arbitrageurs capture 75&ndash;91% of the planner&rsquo;s savings, and they expect more profit (dashed line) than the savings they actually deliver.</figcaption>
+                    </figure>
+
+                    <p>Three results stand out:</p>
+                    <ul>
+                        <li><strong>The planner saves more at every budget.</strong> Naive arbitrage leaves $26&ndash;$127 per day of savings unrealized, with the largest gap at mid-sized budgets (8&ndash;18 MWh). Its share of the planner&rsquo;s savings stays between 75% and 84% up to 16 MWh, then rises to 91% at 26 MWh.</li>
+                        <li><strong>Arbitrageurs overestimate their value.</strong> Priced at the no-battery LMPs they optimize against, their expected profit exceeds both the savings they produce and the planner&rsquo;s savings (at 12 MWh: $660 expected, $506 delivered, $611 for the planner). Because they ignore their own effect on prices, in several peak hours they discharge more than the entire feeder consumes. The substation in this model cannot export, so that surplus is wasted, while the planner discharges only what the load can absorb.</li>
+                        <li><strong>The two rules put batteries in different places.</strong> From 4 MWh up, the planner puts its largest block at the substation (node 0) and spreads small amounts across the feeder. The arbitrageurs place nothing at the substation until 22 MWh and concentrate at nodes 2, 3, and 9, along with 12 at small budgets and 7 at large ones.</li>
+                    </ul>
+
+                    <figure class="project-figure">
+                        <img src="../images/vpp/Comparison/allocation_planner_vs_arbitrage.png" alt="Battery capacity by node for the social planner and naive arbitrageurs at 6, 12 and 26 MWh">
+                        <figcaption>Installed battery capacity by node at three budgets. Nodes 0, 3, and 9 have generation.</figcaption>
+                    </figure>
+
+                    <p><em>Caveats: the results cover one spring day on one 13-bus feeder. The convex (SOCP) relaxation of the power flow is not exact in negative-price hours: the solver books about 0.2 MW of fictitious line losses per hour in every case, which affects the planner and arbitrage cases about equally. Unlike the CEE295 planner below, which runs on a one-generator feeder and can curtail demand, this planner cannot curtail demand, so its savings come only from shifting energy in time and across the network.</em></p>
 
                     <hr class="project-section-divider">
 
@@ -126,7 +160,7 @@
 
                     <figure class="project-figure">
                         <img src="../images/vpp/ieee13busSystem.png" alt="13-bus radial test feeder used for optimization">
-                        <figcaption>The 13-node radial distribution network used as the basis for both optimization models. Node 0 is the generation source; all other nodes carry load.</figcaption>
+                        <figcaption>The 13-node radial distribution network used as the basis for the optimization model. Node 0 is the generation source; all other nodes carry load.</figcaption>
                     </figure>
 
                     <p>The spring scenario — where the duck curve is most pronounced and midday generation prices go negative — yields the largest benefit from storage. The benefit of added storage levels off at around 30 MWh. Across all budget scenarios, battery siting converges decisively to node 1, which sits immediately downstream of the generation source and serves as the hub through which all downstream load is served. Placing storage at this single bottleneck node eliminates the primary source of line losses and provides the greatest system-wide benefit.</p>
