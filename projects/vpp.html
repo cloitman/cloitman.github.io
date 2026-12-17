@@ -115,7 +115,7 @@
 
                     <!-- ========== COMPARISON: PLANNER VS. ARBITRAGEURS ========== -->
                     <h2>Who Should Site the Batteries? Planner vs. Arbitrageurs</h2>
-                    <p class="project-detail-meta" style="margin-bottom:0.75rem;">Comparison across the two course projects &bull; December 2026</p>
+                    <p class="project-detail-meta" style="margin-bottom:0.75rem;">Builds on CEE295 &amp; ENERES 254 &bull; UC Berkeley &bull; May 2026</p>
                     <a href="https://github.com/cloitman/vpp-controller-arb" target="_blank" class="project-github-link"><i class="fa fa-github"></i> &nbsp;cloitman/vpp-controller-arb</a>
 
                     <p>The two course projects below look at battery storage from opposite sides: a social planner who minimizes system cost, and profit-seeking operators who arbitrage market prices. To measure what that difference is worth, I held the ENERES 254 feeder fixed (13 buses, with generators at nodes 0, 3, and 9) along with its CAISO spring-day prices, demand, battery parameters, and 2&ndash;26 MWh capacity budgets, and compared three cases:</p>
@@ -160,7 +160,7 @@
 
                     <figure class="project-figure">
                         <img src="../images/vpp/ieee13busSystem.png" alt="13-bus radial test feeder used for optimization">
-                        <figcaption>The 13-node radial distribution network used as the basis for both optimization models. Node 0 is the generation source; all other nodes carry load.</figcaption>
+                        <figcaption>The 13-node radial distribution network used as the basis for the optimization model. Node 0 is the generation source; all other nodes carry load.</figcaption>
                     </figure>
 
                     <p>The spring scenario — where the duck curve is most pronounced and midday generation prices go negative — yields the largest benefit from storage. The benefit of added storage levels off at around 30 MWh. Across all budget scenarios, battery siting converges decisively to node 1, which sits immediately downstream of the generation source and serves as the hub through which all downstream load is served. Placing storage at this single bottleneck node eliminates the primary source of line losses and provides the greatest system-wide benefit.</p>
